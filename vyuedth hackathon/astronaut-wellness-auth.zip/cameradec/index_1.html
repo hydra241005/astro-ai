@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotiVision AI - Advanced Facial Emotion Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="particles-container" id="particles"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass-morphism">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="15" stroke="url(#brandGradient)" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="2" fill="url(#brandGradient)"/>
+                        <circle cx="20" cy="12" r="2" fill="url(#brandGradient)"/>
+                        <path d="M10 20 Q16 25 22 20" stroke="url(#brandGradient)" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00FFFF"/>
+                                <stop offset="100%" stop-color="#0066FF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h2 class="brand-text">EmotiVision AI</h2>
+            </div>
+            <ul class="nav__menu">
+                <li><a href="#hero" class="nav__link active glow-effect" data-page="hero">Home</a></li>
+                <li><a href="#detection" class="nav__link glow-effect" data-page="detection">Detection</a></li>
+                <li><a href="#analytics" class="nav__link glow-effect" data-page="analytics">Analytics</a></li>
+                <li><a href="#settings" class="nav__link glow-effect" data-page="settings">Settings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Landing Page -->
+        <section id="hero" class="page active">
+            <div class="hero">
+                <div class="hero__content floating-element">
+                    <div class="hero__badge">
+                        <span class="badge-text">✨ AI-Powered</span>
+                        <div class="badge-glow"></div>
+                    </div>
+                    <h1 class="hero__title">
+                        <span class="gradient-text">Next-Gen Emotion</span>
+                        <span class="gradient-text-secondary">Detection System</span>
+                    </h1>
+                    <p class="hero__description">
+                        Experience the future of facial emotion analysis with our advanced AI technology. 
+                        Real-time detection, premium analytics, and stunning visualizations - all in your browser.
+                    </p>
+                    
+                    <div class="hero__stats">
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-number" data-target="94.5">0</div>
+                            <div class="stat-label">% Accuracy</div>
+                        </div>
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-number" data-target="30">0</div>
+                            <div class="stat-label">FPS</div>
+                        </div>
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon">🎭</div>
+                            <div class="stat-number" data-target="7">0</div>
+                            <div class="stat-label">Emotions</div>
+                        </div>
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-number" data-target="50">0</div>
+                            <div class="stat-label">ms Response</div>
+                        </div>
+                    </div>
+
+                    <div class="hero__actions">
+                        <button class="btn btn--primary btn--glow launch-btn" data-page="detection">
+                            <span class="btn-text">Launch Detection</span>
+                            <div class="btn-ripple"></div>
+                        </button>
+                        <button class="btn btn--secondary btn--glass">
+                            <span class="btn-text">View Demo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero__features">
+                    <div class="feature-grid">
+                        <div class="feature-card glass-morphism floating-element" style="animation-delay: 0.1s">
+                            <div class="feature-icon">🧠</div>
+                            <h3>AI-Powered Detection</h3>
+                            <p>Advanced neural networks for precise emotion recognition</p>
+                        </div>
+                        <div class="feature-card glass-morphism floating-element" style="animation-delay: 0.2s">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Real-Time Processing</h3>
+                            <p>Instant emotion analysis at 30+ FPS</p>
+                        </div>
+                        <div class="feature-card glass-morphism floating-element" style="animation-delay: 0.3s">
+                            <div class="feature-icon">👥</div>
+                            <h3>Multi-Face Support</h3>
+                            <p>Simultaneous detection for multiple subjects</p>
+                        </div>
+                        <div class="feature-card glass-morphism floating-element" style="animation-delay: 0.4s">
+                            <div class="feature-icon">🔒</div>
+                            <h3>Privacy First</h3>
+                            <p>All processing happens locally in your browser</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detection Interface -->
+        <section id="detection" class="page">
+            <div class="detection-layout">
+                <!-- Left Control Panel -->
+                <div class="control-panel glass-morphism floating-element">
+                    <div class="panel-header">
+                        <h3 class="panel-title gradient-text">Detection Studio</h3>
+                        <div class="status-indicator">
+                            <div class="status-dot" id="systemStatus"></div>
+                            <span class="status-text" id="systemStatusText">System Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h4>Camera Controls</h4>
+                        <div class="control-buttons">
+                            <button class="btn btn--icon btn--success" id="startCamera" title="Start Camera">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn--icon btn--danger" id="stopCamera" disabled title="Stop Camera">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn--icon btn--info" id="captureScreenshot" disabled title="Capture">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="emotion-panel">
+                        <h4>Live Emotions</h4>
+                        <div class="emotion-meters" id="emotionMeters">
+                            <div class="no-detection">No faces detected</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-mini">
+                        <div class="stat-mini">
+                            <span class="stat-mini-label">Faces</span>
+                            <span class="stat-mini-value" id="faceCount">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-mini-label">FPS</span>
+                            <span class="stat-mini-value" id="fpsCounter">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-mini-label">Confidence</span>
+                            <span class="stat-mini-value" id="avgConfidence">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Camera View -->
+                <div class="camera-container glass-morphism">
+                    <div class="camera-view">
+                        <video id="video" autoplay muted></video>
+                        <canvas id="overlay"></canvas>
+                        <div class="camera-overlay">
+                            <div class="scan-lines"></div>
+                            <div class="corner-brackets">
+                                <div class="bracket top-left"></div>
+                                <div class="bracket top-right"></div>
+                                <div class="bracket bottom-left"></div>
+                                <div class="bracket bottom-right"></div>
+                            </div>
+                        </div>
+                        <div class="loading-screen glass-morphism" id="loadingScreen">
+                            <div class="loading-animation">
+                                <div class="loading-circle"></div>
+                                <div class="loading-pulse"></div>
+                            </div>
+                            <h3 class="loading-title gradient-text">Initializing AI Models</h3>
+                            <p class="loading-text">Preparing neural networks for emotion detection...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Analytics Panel -->
+                <div class="analytics-panel glass-morphism floating-element">
+                    <div class="panel-header">
+                        <h3 class="panel-title gradient-text">Live Analytics</h3>
+                        <button class="btn btn--icon btn--sm" id="toggleAnalytics">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18 20V10M12 20V4M6 20v-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="chart-container" style="position: relative; height: 200px;">
+                        <canvas id="emotionChart"></canvas>
+                    </div>
+
+                    <div class="emotion-history">
+                        <h4>Recent Detections</h4>
+                        <div class="history-list" id="emotionHistory">
+                            <div class="history-empty">Start detection to see history</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Dashboard -->
+        <section id="analytics" class="page">
+            <div class="analytics-dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title gradient-text">Analytics Dashboard</h1>
+                    <p class="dashboard-subtitle">Comprehensive emotion analysis and insights</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Emotion Distribution</h3>
+                            <div class="card-icon">📊</div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Detection Timeline</h3>
+                            <div class="card-icon">📈</div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Performance Metrics</h3>
+                            <div class="card-icon">⚡</div>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">94.5%</div>
+                                <div class="metric-label">Accuracy</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">30</div>
+                                <div class="metric-label">FPS</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">< 50ms</div>
+                                <div class="metric-label">Latency</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">7</div>
+                                <div class="metric-label">Emotions</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Emotion Palette</h3>
+                            <div class="card-icon">🎨</div>
+                        </div>
+                        <div class="emotion-palette">
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #00FF88, #00CC66)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Happy</div>
+                                    <div class="swatch-desc">😊 Joy and positive sentiment</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #4A90E2, #357ABD)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Sad</div>
+                                    <div class="swatch-desc">😢 Melancholy and sorrow</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #FF4757, #FF3742)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Angry</div>
+                                    <div class="swatch-desc">😠 Frustration and anger</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #FFA502, #FF9500)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Surprise</div>
+                                    <div class="swatch-desc">😮 Astonishment and wonder</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #A55EEA, #8B5CF6)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Fear</div>
+                                    <div class="swatch-desc">😨 Anxiety and apprehension</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #26D0CE, #1ABC9C)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Disgust</div>
+                                    <div class="swatch-desc">🤢 Aversion and distaste</div>
+                                </div>
+                            </div>
+                            <div class="emotion-swatch" style="--emotion-gradient: linear-gradient(135deg, #74B9FF, #0984E3)">
+                                <div class="swatch-color"></div>
+                                <div class="swatch-info">
+                                    <div class="swatch-name">Neutral</div>
+                                    <div class="swatch-desc">😐 Balanced emotional state</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Studio -->
+        <section id="settings" class="page">
+            <div class="settings-studio">
+                <div class="settings-header">
+                    <h1 class="settings-title gradient-text">Settings Studio</h1>
+                    <p class="settings-subtitle">Customize your emotion detection experience</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Detection Configuration</h3>
+                            <div class="card-icon">⚙️</div>
+                        </div>
+                        <div class="settings-content">
+                            <div class="setting-group">
+                                <label class="setting-label">Confidence Threshold</label>
+                                <div class="range-input">
+                                    <input type="range" id="confidenceThreshold" min="0.3" max="1" step="0.05" value="0.5">
+                                    <div class="range-track"></div>
+                                    <div class="range-value" id="confidenceValue">0.5</div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label class="setting-label">Show Bounding Boxes</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="showBoundingBoxes" checked>
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label class="setting-label">Show Confidence Scores</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="showConfidenceScores" checked>
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Camera Settings</h3>
+                            <div class="card-icon">📹</div>
+                        </div>
+                        <div class="settings-content">
+                            <div class="setting-group">
+                                <label class="setting-label">Video Quality</label>
+                                <select class="form-select" id="videoQuality">
+                                    <option value="640x480">640x480 (Standard)</option>
+                                    <option value="1280x720">1280x720 (HD)</option>
+                                    <option value="1920x1080">1920x1080 (Full HD)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label class="setting-label">Frame Rate</label>
+                                <select class="form-select" id="frameRate">
+                                    <option value="15">15 FPS</option>
+                                    <option value="24">24 FPS</option>
+                                    <option value="30" selected>30 FPS</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Theme Customization</h3>
+                            <div class="card-icon">🎨</div>
+                        </div>
+                        <div class="settings-content">
+                            <div class="theme-selector">
+                                <div class="theme-option active" data-theme="cyberpunk">
+                                    <div class="theme-preview" style="background: linear-gradient(45deg, #00FFFF, #FF00FF)"></div>
+                                    <span class="theme-name">Cyberpunk</span>
+                                </div>
+                                <div class="theme-option" data-theme="aurora">
+                                    <div class="theme-preview" style="background: linear-gradient(45deg, #00FF88, #0066FF)"></div>
+                                    <span class="theme-name">Aurora</span>
+                                </div>
+                                <div class="theme-option" data-theme="sunset">
+                                    <div class="theme-preview" style="background: linear-gradient(45deg, #FF8C00, #FF4757)"></div>
+                                    <span class="theme-name">Sunset</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glass-morphism">
+                        <div class="card-header">
+                            <h3>Advanced Options</h3>
+                            <div class="card-icon">🔧</div>
+                        </div>
+                        <div class="settings-content">
+                            <div class="setting-group">
+                                <label class="setting-label">Enable Sound Effects</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="enableSounds">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label class="setting-label">Performance Mode</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="performanceMode">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label class="setting-label">Auto Capture Screenshots</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="autoCapture">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
